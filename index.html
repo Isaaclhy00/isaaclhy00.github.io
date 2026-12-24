@@ -1,19 +1,243 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Isaac Li Haoyang</title>
-  <meta name="description" content="Isaac Li Haoyang, Software Engineer">
-  <style>
-    :root { color-scheme: light dark; }
-    body { min-height: 100vh; margin: 0; display: grid; place-content: center; gap: 1rem; padding: 1rem; box-sizing: border-box; text-align: center; font-family: system-ui, sans-serif; }
-    h1, p { margin: 0; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Isaac Li Haoyang</title>
+<meta name="description" content="Isaac Li Haoyang, Software Engineer. Full-stack development, AI integration and mathematical optimization.">
+<link rel="icon" href="assets/app-icon.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap">
+<meta name="darkreader-lock">
+<!-- Raise every v= when publishing a change, so browsers never mix old saved files with the new page -->
+<link rel="stylesheet" href="style.css?v=5">
+<script type="importmap">{ "imports": { "./kit.js": "./kit.js?v=5", "./trex.js": "./trex.js?v=5", "./scenes-a.js": "./scenes-a.js?v=5", "./scenes-b.js": "./scenes-b.js?v=5" } }</script>
 </head>
 <body>
-  <h1>Isaac Li Haoyang</h1>
-  <p>Software Engineer. Full site coming soon.</p>
-  <p><a href="Isaac_Li_Resume.pdf" download>Download my resume (PDF)</a></p>
+<canvas id="world" aria-hidden="true"></canvas>
+<div id="veil" aria-hidden="true"></div>
+
+<main>
+  <section class="scene hero">
+    <div class="card bare">
+      <h1>Isaac Li Haoyang</h1>
+      <p class="role">Software Engineer</p>
+      <p class="row">
+        <a class="button" href="Isaac_Li_Resume.pdf" download>Download resume</a>
+        <a class="button light" href="#resume">Skip to resume</a>
+      </p>
+      <p class="hint">Scroll to explore my work</p>
+    </div>
+  </section>
+
+  <section class="scene trex" aria-label="T-REX Currency Converter">
+    <div class="card">
+      <img class="icon" src="assets/app-icon.jpg" alt="" width="64" height="64">
+      <h2>T-REX Currency Converter</h2>
+      <p class="meta">My own iOS app, designed and published solo</p>
+      <p><strong>Live AR conversion:</strong> point your camera at a menu or price tag and see every price in your own currency, right on screen. It also has widgets, charts and offline rates, with no ads or sign-ups.</p>
+      <div class="shots" tabindex="0" role="region" aria-label="App screenshots, scroll sideways for more">
+        <img src="assets/app-scan.jpg" alt="Live conversion: menu prices shown in euros through the camera">
+        <img src="assets/app-widgets.jpg" alt="Home Screen widgets for a currency pair and a watchlist">
+        <img src="assets/app-1.jpg" alt="Instant exchange rates screen">
+        <img src="assets/app-2.jpg" alt="Compare global currencies screen">
+        <img src="assets/app-3.jpg" alt="Interactive charts screen">
+      </div>
+      <p class="row"><a class="button" href="https://apps.apple.com/sg/app/t-rex-currency-converter/id6838767155" target="_blank" rel="noopener">View on the App Store</a>
+        <button class="arrow prev" aria-label="Previous screenshots">‹</button><button class="arrow next" aria-label="Next screenshots">›</button></p>
+    </div>
+  </section>
+
+  <section class="scene" aria-label="Micron">
+    <div class="card">
+      <h2>Micron Singapore</h2>
+      <p class="meta">Operations Research Analyst, Jan 2026 to present</p>
+      <p>I build the optimization models that schedule production across the fabs.</p>
+      <dl>
+        <div><dt>6 fabs</dt><dd>and 50+ products scheduled, across hundreds of thousands of jobs</dd></div>
+        <div><dt>1–3%</dt><dd>relative gains in selected metrics such as demand miss, schedule lag, utilization and output</dd></div>
+        <div><dt>About 3%</dt><dd>less solve time after I redesigned checkpoint selection, with better fulfilment for priority products</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="scene" aria-label="HTX">
+    <div class="card">
+      <h2>HTX Singapore</h2>
+      <p class="meta">Full Stack Software Engineer, May to Dec 2025</p>
+      <p>I designed, built and deployed a client-facing AI web application from end to end.</p>
+      <dl>
+        <div><dt>AI in production</dt><dd>machine-learning model inference built into a React and FastAPI app</dd></div>
+        <div><dt>Idea to launch</dt><dd>turned stakeholder requirements into production features through Agile sprints</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="scene" aria-label="OPRO Energy">
+    <div class="card">
+      <h2>OPRO Energy</h2>
+      <p class="meta">Frontend Software Engineer, Chongqing, Jul to Dec 2024</p>
+      <p>I built live dashboards for an enterprise resource monitoring platform.</p>
+      <dl>
+        <div><dt>1,000+ users</dt><dd>on the platform my Vue.js features shipped to</dd></div>
+        <div><dt><span lang="zh">中文</span> + English</dt><dd>I led bilingual support across the whole platform</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="scene" aria-label="Sembcorp">
+    <div class="card">
+      <h2>Sembcorp Industries</h2>
+      <p class="meta">Software Engineer / Data Analyst, Jan to May 2024</p>
+      <p>I grouped waste collection points into smarter truck routes.</p>
+      <dl>
+        <div><dt>15% lower</dt><dd>reported operational costs, using DBSCAN clustering on driver familiarity, waste tonnage and schedules</dd></div>
+        <div><dt>Route web app</dt><dd>for managing routes and seeing them on a map</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="scene film" aria-label="Music video">
+    <div class="card">
+      <h2>“Phone” by MEDUZA</h2>
+      <p class="meta">Music video, ft. Sam Tompkins and Em Beihold, 2023</p>
+      <p>I starred in the official music video.</p>
+      <iframe src="https://www.youtube-nocookie.com/embed/4lbQWR-Itis" title="MEDUZA – Phone ft. Sam Tompkins, Em Beihold (official music video)" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen"></iframe>
+    </div>
+  </section>
+
+  <article id="resume" tabindex="-1">
+    <header>
+      <h2>Resume</h2>
+      <p>Software Engineer with experience spanning full-stack application development, AI/ML integration, and mathematical optimization. I build production software and large-scale optimization solutions using Python, C++, and IBM ILOG CPLEX.</p>
+      <p class="row">
+        <a class="button" href="Isaac_Li_Resume.pdf" download>Download resume</a>
+        <a class="button light" id="email" href="mailto:isaaclhy.dev@gmail.com">Email me</a>
+      </p>
+    </header>
+
+    <h3>Experience</h3>
+    <section class="job">
+      <div><h4>Micron Singapore</h4><p>Operations Research Analyst</p><p>Jan 2026 – Present</p></div>
+      <ul>
+        <li>Develop and enhance IBM ILOG CPLEX-based linear programming models for production scheduling across 6 semiconductor fabrication plants, 50+ products, and hundreds of thousands of production jobs, incorporating manufacturing constraints, fab availability, and demand fulfilment.</li>
+        <li>Own end-to-end delivery of optimization features, from stakeholder requirements and mathematical model design through implementation, testing, user acceptance testing, deployment, and ongoing production support.</li>
+        <li>Redesigned production-line checkpoint selection with stakeholders, translating product priorities into a multi-factor weighting system that reduced model solve time by approximately 3% while improving demand fulfilment for priority products.</li>
+        <li>Analyse complex production data to investigate scheduling behaviour, identify data irregularities and edge cases, and translate manufacturing workflows into practical optimization constraints and feature requirements.</li>
+        <li>Deliver iterative improvements for production models that run twice daily, achieving approximately 1–3% relative improvements against baseline in selected performance metrics, including demand miss, schedule lag, utilization, and production output.</li>
+      </ul>
+    </section>
+    <section class="job">
+      <div><h4>HTX Singapore</h4><p>Full Stack Software Engineer</p><p>May 2025 – Dec 2025</p></div>
+      <ul>
+        <li>Architected and deployed an end-to-end, client-facing AI web application as the sole developer, integrating machine-learning model inference with frontend and backend systems.</li>
+        <li>Built a responsive React.js frontend with reusable components and interactive data visualizations for AI model interaction.</li>
+        <li>Developed a FastAPI backend with RESTful APIs connecting the frontend, ML inference, and database layers.</li>
+        <li>Designed and optimized MSSQL schemas, complex queries, and indexes to support sub-second response times on high-volume datasets.</li>
+        <li>Worked with stakeholders in Agile sprints to translate requirements into production-ready features.</li>
+      </ul>
+    </section>
+    <section class="job">
+      <div><h4>OPRO Energy</h4><p>Frontend Software Engineer</p><p>Jul 2024 – Dec 2024</p></div>
+      <ul>
+        <li>Delivered production features and interactive Vue.js dashboards for an enterprise resource monitoring and management platform serving 1,000+ users.</li>
+        <li>Led implementation of bilingual Chinese/English support across the platform.</li>
+        <li>Improved REST API integration and asynchronous data fetching with Axios, using efficient state management for large datasets.</li>
+        <li>Built Highcharts visualizations for real-time operational analytics and collaborated with backend engineers and UX designers to deliver sprint features.</li>
+      </ul>
+    </section>
+    <section class="job">
+      <div><h4>Sembcorp Industries</h4><p>Software Engineer / Data Analyst</p><p>Jan 2024 – May 2024</p></div>
+      <ul>
+        <li>Developed a Python-based DBSCAN model for vehicle-routing optimization using driver familiarity, waste tonnage, and scheduling constraints; the project achieved a reported 15% reduction in operational costs.</li>
+        <li>Performed ETL and statistical analysis on logistics datasets to identify operational efficiency opportunities.</li>
+        <li>Built a Vue.js administrative web application for route management and geospatial data visualization.</li>
+        <li>Worked with operations teams to translate business needs into technical solutions supporting fuel and manpower savings.</li>
+      </ul>
+    </section>
+    <section class="job">
+      <div><h4>The Digital Spacee</h4><p>Full Stack Developer</p><p>Feb 2023 – Jul 2023</p></div>
+      <ul>
+        <li>Built an Enterprise Resource Planning (ERP) system using Laravel and MSSQL, including relational database schema design.</li>
+        <li>Developed responsive frontend interfaces using React, HTML, CSS, and JavaScript.</li>
+        <li>Performed QA, debugging, and performance optimization; refactored navigation and application structure to improve usability.</li>
+      </ul>
+    </section>
+
+    <h3>Project</h3>
+    <section class="job">
+      <div><h4>T-REX Currency Converter</h4><p>Independent iOS application</p></div>
+      <ul><li>Designed and published an iOS currency converter to help users compare prices and calculate conversions quickly while travelling and negotiating purchases overseas, with live AR conversion of menu and price-tag prices through the camera. <a href="https://apps.apple.com/sg/app/t-rex-currency-converter/id6838767155" target="_blank" rel="noopener">View on the App Store</a></li></ul>
+    </section>
+
+    <h3>On screen</h3>
+    <section class="job">
+      <div><h4>“Phone” by MEDUZA</h4><p>Music video, ft. Sam Tompkins and Em Beihold</p><p>2023</p></div>
+      <ul><li>I starred in the official music video. <a href="https://www.youtube.com/watch?v=5lbQWR-Itis" target="_blank" rel="noopener">Watch on YouTube</a></li></ul>
+    </section>
+
+    <h3>Education</h3>
+    <section class="job">
+      <div><h4>National University of Singapore</h4><p>Aug 2021 – Nov 2025</p></div>
+      <ul><li>Bachelor of Computing in Computer Science</li></ul>
+    </section>
+
+    <h3>Skills</h3>
+    <dl class="skills">
+      <div><dt>Programming</dt><dd>Python, C++, Java, JavaScript/TypeScript, SQL, PHP, HTML5, CSS3</dd></div>
+      <div><dt>Frontend</dt><dd>React.js, Vue.js, Next.js, Redux, Tailwind CSS, Bootstrap, Responsive Design, SPA Development</dd></div>
+      <div><dt>Backend and databases</dt><dd>Node.js, FastAPI, Laravel, Express.js, REST APIs, MSSQL, MySQL, PostgreSQL, Firebase, Database Optimization</dd></div>
+      <div><dt>Operations research and analytics</dt><dd>IBM ILOG CPLEX, Linear Programming, Mathematical Modelling, Optimization Algorithms, Excel Solver, Pandas, NumPy, SciPy, Statistical Modelling, Data Analysis</dd></div>
+      <div><dt>DevOps and testing</dt><dd>Docker, Kubernetes, CI/CD, Git, GitHub Actions, Agile/Scrum, Jest, Playwright, JMeter</dd></div>
+      <div><dt>Data and visualization</dt><dd>DBSCAN, Scikit-learn, Data Preprocessing, Highcharts, Chart.js, Dashboard Development, Real-time Data Processing</dd></div>
+    </dl>
+  </article>
+</main>
+<dialog id="contact" aria-labelledby="contact-title" closedby="any">
+  <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+  <h2 id="contact-title">Email me</h2>
+  <form id="message">
+    <label>Your name <input name="name" autocomplete="name" required maxlength="100"></label>
+    <label>Your email <input name="email" type="email" autocomplete="email" required maxlength="200"></label>
+    <label>Message <textarea name="message" rows="7" required maxlength="5000"></textarea></label>
+    <input name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
+    <button class="button">Send message</button>
+    <p class="meta">Sent to me through FormSubmit.</p>
+  </form>
+  <p id="sent" role="status"></p>
+</dialog>
+<script type="module">
+  const shots = document.querySelector('.shots');
+  const slide = (dir) => { // past either end, go round to the other
+    const end = shots.scrollWidth - shots.clientWidth, x = shots.scrollLeft;
+    shots.scrollTo({ left: dir > 0 ? (x > end - 5 ? 0 : x + shots.clientWidth) : (x < 5 ? end : x - shots.clientWidth) });
+  };
+  document.querySelector('.prev').addEventListener('click', () => slide(-1));
+  document.querySelector('.next').addEventListener('click', () => slide(1));
+</script>
+<script type="module">
+  // Without this script the button is still an ordinary email link.
+  const panel = document.getElementById('contact'), form = document.getElementById('message'), sent = document.getElementById('sent');
+  document.getElementById('email').addEventListener('click', (e) => { e.preventDefault(); form.hidden = false; sent.textContent = ''; panel.showModal(); });
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const button = form.querySelector('button'), data = Object.fromEntries(new FormData(form));
+    button.disabled = true; button.textContent = 'Sending…'; sent.textContent = '';
+    try {
+      const r = await fetch('https://formsubmit.co/ajax/isaaclhy.dev@gmail.com', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ ...data, _subject: `Website message from ${data.name}` }) });
+      if (!r.ok || String((await r.json()).success) !== 'true') throw new Error(r.status);
+      form.reset(); form.hidden = true;
+      sent.textContent = 'Thanks, your message is sent. I will reply by email.';
+    } catch {
+      const link = document.createElement('a');
+      link.href = `mailto:isaaclhy.dev@gmail.com?subject=${encodeURIComponent(`Message from ${data.name}`)}&body=${encodeURIComponent(data.message)}`;
+      link.textContent = 'Send it from your own email app';
+      sent.replaceChildren('That did not send. Your message is still here. ', link, '.');
+    }
+    button.disabled = false; button.textContent = 'Send message';
+  });
+</script>
+<script type="module" src="scene.js?v=5"></script>
 </body>
 </html>
